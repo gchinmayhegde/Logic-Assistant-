@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Logic Builder Coach</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Logic Builder Coach</h2>
+    <p><strong>About/Usage:</strong> This extension helps build logic for problems on sites like LeetCode, GFG, etc. Click the floating button on supported pages to get AI coaching.</p>
+    
+    <label for="apiKey">OpenRouter API Key:</label>
+    <input type="password" id="apiKey" placeholder="Enter your API key">
+    <button id="saveBtn">Save</button>
+    <p id="confirmation" class="hidden">API key saved successfully!</p>
+    
+    <label>
+      <input type="checkbox" id="enableFAB" checked>
+      Enable Floating Button
+    </label>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

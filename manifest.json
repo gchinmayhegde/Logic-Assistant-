@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Logic Builder Coach",
+  "version": "1.0",
+  "description": "AI-powered coach for building logic on problem-solving platforms.",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://leetcode.com/problems/*",
+        "*://www.geeksforgeeks.org/problems/*",
+        "*://codeforces.com/problemset/problem/*",
+        "*://www.hackerrank.com/challenges/*",
+        "*://www.codechef.com/problems/*"
+      ],
+      "js": ["content.js"],
+      "css": ["ui.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
