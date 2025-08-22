@@ -4,8 +4,14 @@
   "version": "1.0",
   "description": "AI-powered coach for building logic on problem-solving platforms.",
   "permissions": ["storage"],
+  "host_permissions": ["https://openrouter.ai/*"],
   "action": {
-    "default_popup": "popup.html"
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
   },
   "background": {
     "service_worker": "background.js"
@@ -14,10 +20,15 @@
     {
       "matches": [
         "*://leetcode.com/problems/*",
+        "*://www.leetcode.com/problems/*",
         "*://www.geeksforgeeks.org/problems/*",
+        "*://geeksforgeeks.org/problems/*",
         "*://codeforces.com/problemset/problem/*",
+        "*://www.codeforces.com/problemset/problem/*",
         "*://www.hackerrank.com/challenges/*",
-        "*://www.codechef.com/problems/*"
+        "*://hackerrank.com/challenges/*",
+        "*://www.codechef.com/problems/*",
+        "*://codechef.com/problems/*"
       ],
       "js": ["content.js"],
       "css": ["ui.css"],

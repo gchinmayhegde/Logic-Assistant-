@@ -1,91 +1,307 @@
-/* ui.css: Injected styles for FAB and modal (light theme, minimal, with animations). */
+/* ui.css: Injected styles for FAB, modal, and error messages (modern light theme) */
 
-/* FAB */
+/* Floating Action Button */
 .lbc-fab {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  padding: 12px 20px;
-  background-color: #007bff;
-  color: white;
-  border: none;
-  border-radius: 50px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-  cursor: pointer;
-  font-weight: bold;
-  transition: transform 0.2s;
-  z-index: 9999;
+  position: fixed !important;
+  bottom: 24px !important;
+  right: 24px !important;
+  padding: 12px 20px !important;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 50px !important;
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3), 0 4px 10px rgba(0, 0, 0, 0.15) !important;
+  cursor: pointer !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  z-index: 9999 !important;
+  user-select: none !important;
+  outline: none !important;
 }
 
 .lbc-fab:hover {
-  transform: scale(1.05);
+  transform: translateY(-2px) scale(1.05) !important;
+  box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4), 0 6px 15px rgba(0, 0, 0, 0.2) !important;
+}
+
+.lbc-fab:active {
+  transform: translateY(-1px) scale(1.02) !important;
+}
+
+.lbc-fab:disabled {
+  opacity: 0.7 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+
+/* Error Message */
+.lbc-error {
+  position: fixed !important;
+  top: 20px !important;
+  right: 20px !important;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+  color: white !important;
+  padding: 12px 20px !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 25px rgba(239, 68, 68, 0.3) !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-size: 14px !important;
+  max-width: 400px !important;
+  z-index: 10001 !important;
+  animation: lbc-slideIn 0.3s ease-out !important;
+}
+
+/* Modal Overlay */
+.lbc-modal-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background-color: rgba(0, 0, 0, 0.6) !important;
+  backdrop-filter: blur(4px) !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  z-index: 10000 !important;
+  padding: 20px !important;
+  box-sizing: border-box !important;
+  animation: lbc-fadeIn 0.3s ease-out !important;
 }
 
 /* Modal */
 .lbc-modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0,0,0,0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 10000;
+  background: white !important;
+  border-radius: 16px !important;
+  max-width: 700px !important;
+  width: 100% !important;
+  max-height: 90vh !important;
+  position: relative !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
+  animation: lbc-scaleIn 0.3s ease-out !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
 }
 
-.lbc-content {
-  background-color: white;
-  padding: 24px;
-  border-radius: 8px;
-  max-width: 600px;
-  max-height: 80vh;
-  overflow-y: auto;
-  box-shadow: 0 8px 16px rgba(0,0,0,0.3);
-}
-
+/* Close Button */
 .lbc-close {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  background: none;
-  border: none;
-  font-size: 24px;
-  cursor: pointer;
-  color: #aaa;
+  position: absolute !important;
+  top: 16px !important;
+  right: 16px !important;
+  background: none !important;
+  border: none !important;
+  font-size: 24px !important;
+  cursor: pointer !important;
+  color: #9ca3af !important;
+  padding: 4px !important;
+  border-radius: 50% !important;
+  transition: all 0.2s !important;
+  z-index: 1 !important;
 }
 
 .lbc-close:hover {
-  color: #333;
+  background: #f3f4f6 !important;
+  color: #374151 !important;
 }
 
+/* Modal Content */
+.lbc-content {
+  padding: 32px !important;
+  overflow-y: auto !important;
+  max-height: 85vh !important;
+  box-sizing: border-box !important;
+}
+
+.lbc-title {
+  margin: 0 0 24px 0 !important;
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  color: #1f2937 !important;
+  text-align: center !important;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+/* Sections */
 .lbc-section {
-  margin-bottom: 20px;
+  margin-bottom: 24px !important;
+  padding: 20px !important;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%) !important;
+  border-radius: 12px !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.lbc-section:last-of-type {
+  margin-bottom: 0 !important;
 }
 
 .lbc-section h3 {
-  font-size: 16px;
-  margin-bottom: 8px;
-  border-bottom: 1px solid #eee;
-  padding-bottom: 4px;
+  font-size: 18px !important;
+  margin: 0 0 12px 0 !important;
+  padding-bottom: 8px !important;
+  border-bottom: 2px solid #e2e8f0 !important;
+  font-weight: 600 !important;
+  color: #374151 !important;
 }
 
-.lbc-section ul {
-  list-style-type: disc;
-  padding-left: 20px;
+.lbc-section-content {
+  color: #4b5563 !important;
+  line-height: 1.6 !important;
 }
 
+.lbc-section-content p {
+  margin: 0 !important;
+  font-size: 14px !important;
+}
+
+.lbc-section-content ul {
+  list-style-type: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.lbc-section-content li {
+  font-size: 14px !important;
+  padding: 6px 0 !important;
+  position: relative !important;
+  padding-left: 20px !important;
+}
+
+.lbc-section-content li:before {
+  content: "•" !important;
+  color: #667eea !important;
+  font-weight: bold !important;
+  position: absolute !important;
+  left: 0 !important;
+}
+
+.lbc-section-content pre {
+  background: #1e293b !important;
+  color: #e2e8f0 !important;
+  padding: 16px !important;
+  border-radius: 8px !important;
+  overflow-x: auto !important;
+  font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace !important;
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  margin: 0 !important;
+}
+
+.lbc-section-content code {
+  font-family: inherit !important;
+  font-size: inherit !important;
+  color: inherit !important;
+}
+
+/* Button */
 .lbc-button {
-  padding: 10px 16px;
-  background-color: #28a745;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  margin-top: 12px;
+  padding: 12px 24px !important;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  margin-top: 20px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  transition: all 0.2s !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3) !important;
 }
 
 .lbc-button:hover {
-  background-color: #218838;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4) !important;
+}
+
+.lbc-button:active {
+  transform: translateY(0) !important;
+}
+
+.lbc-button:disabled {
+  opacity: 0.7 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+
+/* Animations */
+@keyframes lbc-fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes lbc-scaleIn {
+  from { 
+    opacity: 0; 
+    transform: scale(0.9) translateY(20px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: scale(1) translateY(0); 
+  }
+}
+
+@keyframes lbc-slideIn {
+  from { 
+    opacity: 0; 
+    transform: translateX(100px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateX(0); 
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .lbc-modal-overlay {
+    padding: 10px !important;
+  }
+  
+  .lbc-content {
+    padding: 24px 20px !important;
+  }
+  
+  .lbc-fab {
+    bottom: 20px !important;
+    right: 20px !important;
+    padding: 10px 16px !important;
+    font-size: 13px !important;
+  }
+}
+
+/* Ensure high specificity to override site styles */
+body .lbc-fab,
+body .lbc-modal-overlay,
+body .lbc-modal,
+body .lbc-content,
+body .lbc-section,
+body .lbc-button,
+body .lbc-error {
+  all: unset !important;
+}
+
+/* Re-apply our styles after reset */
+body .lbc-fab {
+  position: fixed !important;
+  bottom: 24px !important;
+  right: 24px !important;
+  padding: 12px 20px !important;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 50px !important;
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3), 0 4px 10px rgba(0, 0, 0, 0.15) !important;
+  cursor: pointer !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  z-index: 9999 !important;
+  user-select: none !important;
+  outline: none !important;
+  display: block !important;
 }

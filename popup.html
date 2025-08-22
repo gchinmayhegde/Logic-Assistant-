@@ -2,23 +2,57 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Logic Builder Coach</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
   <div class="container">
-    <h2>Logic Builder Coach</h2>
-    <p><strong>About/Usage:</strong> This extension helps build logic for problems on sites like LeetCode, GFG, etc. Click the floating button on supported pages to get AI coaching.</p>
+    <div class="header">
+      <h2>🤖 Logic Builder Coach</h2>
+      <p class="version">v1.0</p>
+    </div>
     
-    <label for="apiKey">OpenRouter API Key:</label>
-    <input type="password" id="apiKey" placeholder="Enter your API key">
-    <button id="saveBtn">Save</button>
-    <p id="confirmation" class="hidden">API key saved successfully!</p>
+    <div class="section">
+      <h3>📚 About</h3>
+      <p>This extension helps build logic for problems on coding platforms like LeetCode, GeeksforGeeks, HackerRank, Codeforces, and CodeChef.</p>
+      <p><strong>Usage:</strong> Click the floating "🤖 Coach" button on supported problem pages to get AI-powered analysis and guidance.</p>
+    </div>
     
-    <label>
-      <input type="checkbox" id="enableFAB" checked>
-      Enable Floating Button
-    </label>
+    <div class="section">
+      <h3>🔑 API Configuration</h3>
+      <label for="apiKey">OpenRouter API Key:</label>
+      <div class="input-group">
+        <input type="password" id="apiKey" placeholder="Enter your OpenRouter API key">
+        <button id="saveBtn" class="btn-primary">Save</button>
+      </div>
+      <p id="confirmation" class="confirmation hidden">✅ API key saved successfully!</p>
+      <p class="help-text">Get your API key from <a href="https://openrouter.ai" target="_blank">openrouter.ai</a></p>
+    </div>
+    
+    <div class="section">
+      <h3>⚙️ Settings</h3>
+      <label class="checkbox-label">
+        <input type="checkbox" id="enableFAB" checked>
+        <span class="checkmark"></span>
+        Enable Floating Button
+      </label>
+    </div>
+    
+    <div class="section">
+      <h3>💡 Supported Platforms</h3>
+      <ul class="platform-list">
+        <li>🟢 LeetCode</li>
+        <li>🟢 GeeksforGeeks</li>
+        <li>🟢 HackerRank</li>
+        <li>🟢 Codeforces</li>
+        <li>🟢 CodeChef</li>
+      </ul>
+    </div>
+    
+    <div class="footer">
+      <p class="footer-text">Made with ❤️ for competitive programmers</p>
+    </div>
   </div>
   <script src="popup.js"></script>
 </body>
