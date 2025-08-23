@@ -461,7 +461,27 @@ function renderResponseUI(data) {
   document.addEventListener('keydown', escapeHandler);
 }
 
-// Helper to create a section with header and formatted content
+// Improved helper function to clean and format text content
+function cleanAndFormatText(text) {
+  if (!text || typeof text !== 'string') return '';
+  
+  // Remove extra whitespace and normalize line breaks
+  text = text.replace(/\s+/g, ' ').trim();
+  
+  // Remove duplicate numbers/bullets that might be artifacts
+  text = text.replace(/(\d+\.?\s*){2,}/g, '');
+  
+  // Fix spacing around punctuation
+  text = text.replace(/\s+([.,!?:;])/g, '$1');
+  text = text.replace(/([.,!?:;])\s*([A-Z])/g, '$1 $2');
+  
+  // Remove repeated punctuation
+  text = text.replace(/([.,!?:;]){2,}/g, '$1');
+  
+  return text;
+}
+
+// Improved helper to create a section with better text parsing
 function createSection(title, content) {
   const section = document.createElement('div');
   section.style.cssText = `
@@ -492,8 +512,11 @@ function createSection(title, content) {
     font-family: inherit !important;
   `;
   
+  // Clean the content first
+  const cleanedContent = cleanAndFormatText(content);
+  
   // Check if content looks like code
-  if (title.includes('Code') && (content.includes('def ') || content.includes('function ') || content.includes('class ') || content.includes('{'))) {
+  if (title.includes('Code') && (cleanedContent.includes('def ') || cleanedContent.includes('function ') || cleanedContent.includes('class ') || cleanedContent.includes('{'))) {
     const pre = document.createElement('pre');
     pre.style.cssText = `
       background: #1e293b !important;
@@ -508,7 +531,7 @@ function createSection(title, content) {
       white-space: pre-wrap !important;
     `;
     const code = document.createElement('code');
-    code.innerText = content;
+    code.innerText = cleanedContent;
     code.style.cssText = `
       font-family: inherit !important;
       font-size: inherit !important;
@@ -517,10 +540,10 @@ function createSection(title, content) {
     pre.appendChild(code);
     contentDiv.appendChild(pre);
   } else {
-    // Split content into bullet points if it contains line breaks or specific separators
-    const items = content.split(/\n|;|\.(?=\s[A-Z])/);
+    // Smart parsing for structured content
+    const processedContent = parseStructuredContent(cleanedContent);
     
-    if (items.length > 1 && items.filter(item => item.trim()).length > 1) {
+    if (processedContent.type === 'list') {
       const ul = document.createElement('ul');
       ul.style.cssText = `
         list-style-type: none !important;
@@ -528,34 +551,43 @@ function createSection(title, content) {
         margin: 0 !important;
       `;
       
-      items.forEach(item => {
-        const trimmedItem = item.trim();
-        if (trimmedItem) {
-          const li = document.createElement('li');
-          li.innerText = trimmedItem;
-          li.style.cssText = `
-            font-size: 14px !important;
-            padding: 6px 0 6px 20px !important;
-            position: relative !important;
-            color: #4b5563 !important;
-          `;
-          
-          // Add bullet point
-          li.style.setProperty('--bullet', '"•"');
-          li.style.setProperty('--bullet-color', '#667eea');
-          li.innerHTML = `<span style="position: absolute !important; left: 0 !important; color: #667eea !important; font-weight: bold !important;">•</span>${trimmedItem}`;
-          
-          ul.appendChild(li);
-        }
+      processedContent.items.forEach((item, index) => {
+        const li = document.createElement('li');
+        li.style.cssText = `
+          font-size: 14px !important;
+          padding: 8px 0 8px 24px !important;
+          position: relative !important;
+          color: #4b5563 !important;
+          line-height: 1.5 !important;
+          margin-bottom: 4px !important;
+        `;
+        
+        // Create bullet element
+        const bullet = document.createElement('span');
+        bullet.style.cssText = `
+          position: absolute !important;
+          left: 0 !important;
+          top: 8px !important;
+          color: #667eea !important;
+          font-weight: bold !important;
+          font-size: 16px !important;
+        `;
+        bullet.innerText = '•';
+        
+        li.appendChild(bullet);
+        li.appendChild(document.createTextNode(item));
+        ul.appendChild(li);
       });
       contentDiv.appendChild(ul);
     } else {
+      // Single paragraph
       const p = document.createElement('p');
-      p.innerText = content;
+      p.innerText = cleanedContent;
       p.style.cssText = `
         margin: 0 !important;
         font-size: 14px !important;
         color: #4b5563 !important;
+        line-height: 1.6 !important;
       `;
       contentDiv.appendChild(p);
     }
@@ -563,6 +595,41 @@ function createSection(title, content) {
   
   section.appendChild(contentDiv);
   return section;
+}
+
+// Smart content parser to detect if content should be a list or paragraph
+function parseStructuredContent(text) {
+  if (!text) return { type: 'paragraph', content: '' };
+  
+  // Patterns that suggest list structure
+  const listPatterns = [
+    /^\d+\.\s/,  // Numbered lists
+    /^[•·-]\s/,  // Bullet lists
+    /^Step \d+/i, // Step lists
+    /^\w+:\s/,   // Colon-separated items
+  ];
+  
+  // Split by potential list separators
+  const potentialItems = text.split(/(?:\n|\.(?=\s*(?:\d+\.|[A-Z]))|\s{2,}(?=\d+\.|[A-Z]))/);
+  
+  // Filter and clean items
+  const cleanItems = potentialItems
+    .map(item => item.replace(/^\d+\.\s*|^[•·-]\s*|^Step\s*\d+:?\s*/i, '').trim())
+    .filter(item => item.length > 5); // Only keep substantial items
+  
+  // If we have multiple meaningful items, treat as list
+  if (cleanItems.length > 1 && cleanItems.some(item => item.length > 10)) {
+    return {
+      type: 'list',
+      items: cleanItems
+    };
+  }
+  
+  // Otherwise, treat as paragraph
+  return {
+    type: 'paragraph',
+    content: text
+  };
 }
 
 // Remove existing modal if open
